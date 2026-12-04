@@ -37,7 +37,9 @@ DevFlow AI 将 Issue、Pull Request、CI、代码仓库与团队知识库连接�
 - [x] 分析模型：类图、状态图、顺序图，源文件入 `models/` 目录
 - [x] 需求追溯矩阵（需求 ID ↔ 用例编号 ↔ 模型元素）
 - [x] 变更通道：Issue 模板 + PR 模板 + 贡献指南
-- [ ] 待指派：`US-21`～`US-26`（Issue #22～#27）的负责人
+- [x] 模型源文件经 PR 合并（PR #29、#30 均已合入 `main`）
+- [x] SRS v1.0 Release 发布 → [v1.0](https://github.com/pyz2190/devflow-ai/releases/tag/v1.0)
+- [x] 27 条用户故事全部有负责人（`US-21`～`US-26` 已补齐）
 
 ## v1.0 交付说明（本次补齐了什么）
 
@@ -93,12 +95,15 @@ CHANGELOG.md                        # 变更记录（v1.0 基线）
 3. **异常路径没漏**：看 `docs/DevFlow-AI-分析模型.md` 第 2 节，状态图的失败/驳回/超时支路都在；
 4. **变更通道能用**：新建 Issue 时能看到"用户故事 / 需求变更 / 缺陷"三类模板。
 
-### 四、仍待人工完成
+### 四、发布与收尾（已完成）
 
-| 事项 | 原因 | 怎么做 |
-| --- | --- | --- |
-| 指派 `US-21`～`US-26`（#22～#27）负责人 | 需要仓库写权限 | Issue 右侧 Assignees 选择成员 |
-| 打 tag / 发 Release `v1.0` | 需要仓库写权限 | Releases → Draft a new release → tag `v1.0`，描述粘贴 `docs/发布说明-v1.0.md` |
+| 事项 | 结果 |
+| --- | --- |
+| PR #29「用例规格 / 分析模型 / 追溯矩阵」 | 2026-12-04 由 `pyz2190` 合并进 `main` |
+| PR #30「顺序图补齐到 17 张 + 收录调研报告」 | 2026-12-04 合并进 `main`，`main` 现有 21 个 `.puml` 与 21 张渲染图 |
+| Release `v1.0` | 已发布：https://github.com/pyz2190/devflow-ai/releases/tag/v1.0 |
+| Issue #22～#27 负责人 | 已指派（27 条用户故事全部有 assignee） |
+
 
 
 ## 为什么需要 DevFlow AI
