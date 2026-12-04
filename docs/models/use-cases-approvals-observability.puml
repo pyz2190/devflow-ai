@@ -1,0 +1,39 @@
+@startuml
+left to right direction
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 16
+skinparam dpi 144
+skinparam ArrowColor #476172
+skinparam linetype polyline
+skinparam actorBorderColor #234C63
+skinparam rectangleBorderColor #54738A
+skinparam rectangleBackgroundColor #F6F9FC
+skinparam usecaseBorderColor #39758E
+skinparam usecaseBackgroundColor #EAF5FA
+
+title 图 3　草稿审批与运行追踪
+
+actor "开发者" as developer
+actor "授权审批人" as approver
+actor "平台管理员" as admin
+actor "平台维护人员" as maintainer
+actor "模型费用负责人" as cost_owner
+rectangle "GitHub" as github <<外部系统>> #FFFFFF
+
+rectangle "DevFlow AI" {
+  usecase "UC-09\n预览仓库写操作草稿" as UC09
+  usecase "UC-10\n处理写操作草稿并查看审计" as UC10
+  usecase "UC-11\n追踪平台运行故障" as UC11
+  usecase "UC-18\n核对仓库模型用量" as UC18 <<暂不纳入本期>> #FFF4DF
+}
+
+developer -- UC09
+approver -- UC10
+admin -- UC10
+maintainer -- UC11
+cost_owner -- UC18
+UC10 -- github : 审批通过后写入
+
+@enduml

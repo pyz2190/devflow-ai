@@ -1,0 +1,50 @@
+@startuml
+left to right direction
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 16
+skinparam dpi 144
+skinparam ArrowColor #476172
+skinparam linetype polyline
+skinparam actorBorderColor #234C63
+skinparam rectangleBorderColor #54738A
+skinparam rectangleBackgroundColor #F6F9FC
+skinparam usecaseBorderColor #39758E
+skinparam usecaseBackgroundColor #EAF5FA
+
+title 图 1　仓库接入与研发分析
+
+actor "开发者" as developer
+actor "PR 评审人" as reviewer
+actor "平台管理员" as admin
+actor "技术负责人" as lead
+actor "值班工程师" as oncall
+rectangle "GitHub" as github <<外部系统>> #FFFFFF
+rectangle "大模型服务" as llm <<外部系统>> #FFFFFF
+
+rectangle "DevFlow AI" {
+  usecase "UC-01\n审查 PR 并获取合入建议" as UC01
+  usecase "UC-02\n接入 GitHub 仓库" as UC02
+  usecase "UC-03\n同步仓库研发数据" as UC03
+  usecase "UC-04\n查看仓库健康总览" as UC04
+  usecase "UC-05\n分诊 Issue" as UC05
+  usecase "UC-06\n排查 CI 失败" as UC06
+}
+
+developer -- UC01
+reviewer -- UC01
+admin -- UC02
+admin -- UC03
+lead -- UC04
+developer -- UC05
+oncall -- UC06
+UC01 -- github
+UC02 -- github
+UC03 -- github
+UC06 -- github
+UC01 -- llm
+UC05 -- llm
+UC06 -- llm
+
+@enduml
