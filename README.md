@@ -24,6 +24,7 @@ DevFlow AI 将 Issue、Pull Request、CI、代码仓库与团队知识库连接�
 | [项目设计文档](docs/DevFlow-AI-项目设计文档.md) | 架构、Agent、RAG、数据模型、接口与部署方案 | 设计中 |
 | [变更记录](CHANGELOG.md) | 需求基线与交付物的变更历史 | 持续更新 |
 | [贡献指南](CONTRIBUTING.md) | 变更通道：先开 Issue，再走 PR，并同步追溯矩阵 | 生效 |
+| [理论课作业](docs/作业/README.md) | AI 在需求分析与建模阶段的使用（每人一份，附模板） | 收集中 |
 
 模型源文件在 [`models/`](models/)，图是产物、源文件是真相：改完 `.puml` 重新生成 `docs/images/` 即可（见 [models/README.md](models/README.md)）。
 
