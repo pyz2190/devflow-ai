@@ -12,6 +12,101 @@ DevFlow AI 将 Issue、Pull Request、CI、代码仓库与团队知识库连接�
 
 完整的背景、数据模型、接口、安全与部署方案见 [项目设计文档](docs/DevFlow-AI-项目设计文档.md)。
 
+## 文档索引
+
+| 文档 | 内容 | 状态 |
+| --- | --- | --- |
+| [软件需求规格说明书（SRS）](docs/DevFlow-AI-软件需求规格说明书SRS.md) | 89 条需求（45 FR / 22 NFR / 16 UI·SIR·CIR / 6 DR），带编号、优先级与验收标准 | v1.0 定稿 |
+| [需求调研报告](docs/DevFlow-AI-需求调研报告.md) | 调研对象与方法、5 类干系人、现状痛点、E01～E07 公开证据、附录 A 用户故事清单 | v1.0 |
+| [用例规格说明](docs/DevFlow-AI-用例规格说明.md) | 17 个用例（UC-01～UC-17）：参与者、主流程、备选/异常流程、关联需求 | v1.0 |
+| [分析模型](docs/DevFlow-AI-分析模型.md) | 用例图、类图、2 张状态图、17 张顺序图的说明与核对表 | v1.0 |
+| [需求追溯矩阵](docs/DevFlow-AI-需求追溯矩阵.md) | 需求 ID ↔ 用例编号 ↔ 模型元素 三层对照，含 26 条用户故事反查 | v1.0 |
+| [项目设计文档](docs/DevFlow-AI-项目设计文档.md) | 架构、Agent、RAG、数据模型、接口与部署方案 | 设计中 |
+| [变更记录](CHANGELOG.md) | 需求基线与交付物的变更历史 | 持续更新 |
+| [贡献指南](CONTRIBUTING.md) | 变更通道：先开 Issue，再走 PR，并同步追溯矩阵 | 生效 |
+| [理论课作业](docs/作业/README.md) | AI 在需求分析与建模阶段的使用（每人一份，附模板） | 收集中 |
+
+模型源文件在 [`models/`](models/)，图是产物、源文件是真相：改完 `.puml` 重新生成 `docs/images/` 即可（见 [models/README.md](models/README.md)）。
+
+### 当前检查点状态
+
+第 3 课（SRS 定稿）与第 4 课（分析建模）的交付物：
+
+- [x] 用户故事 Issue ≥ 20 条，含 ≥ 3 条非功能，每条带 Given/When/Then 与调研证据（现有 26 条）
+- [x] SRS 三块结构：功能需求（用例编号 + 描述 + 验收标准）、非功能需求（性能/安全/可用性，带指标）、约束条件
+- [x] 用例图 + 17 个用例的规格说明（主/次参与者齐全，动宾短语命名）
+- [x] 分析模型：类图、状态图、顺序图，源文件入 `models/` 目录
+- [x] 需求追溯矩阵（需求 ID ↔ 用例编号 ↔ 模型元素）
+- [x] 变更通道：Issue 模板 + PR 模板 + 贡献指南
+- [x] 模型源文件经 PR 合并（PR #29、#30 均已合入 `main`）
+- [x] SRS v1.0 Release 发布 → [v1.0](https://github.com/pyz2190/devflow-ai/releases/tag/v1.0)
+- [x] 27 条用户故事全部有负责人（`US-21`～`US-26` 已补齐）
+
+## v1.0 交付说明（本次补齐了什么）
+
+> 本仓库此前只有 SRS 与设计文档；本次按第 3 课（SRS 定稿）与第 4 课（分析建模）的检查点，把"需求 → 用例 → 模型 → 追溯"这条链路补全，并建立变更通道。**既有需求编号零改动**，只做补齐与对齐。
+
+### 一、按检查点看交付物
+
+| 讲义检查点 | 本次产物 | 位置 |
+| --- | --- | --- |
+| 用户故事 ≥ 20 条、含非功能、带 Given/When/Then 与证据 | 沿用已有的 26 条（US-01～US-26），本次按用例归位；证据索引见调研报告 E01～E07 | Issue #1～#27、`docs/DevFlow-AI-需求调研报告.md` |
+| SRS 三块结构（功能 / 非功能 / 约束），非功能带数字 | 保留原结构，补版本记录、用例级追溯、用例索引 | `docs/DevFlow-AI-软件需求规格说明书SRS.md` |
+| 用例图：参与者=小人、用例=椭圆动宾短语、方框=系统边界 | 17 个用例 + 7 主参与者 + 4 次参与者（外部系统用虚线） | `models/use-case.puml` → `docs/images/用例图.png` |
+| 用例规格：主流程 + 备选/异常流（不能只有成功路径） | 17 个用例逐个写明前置条件、主成功场景、异常流程、后置条件、关联需求 | `docs/DevFlow-AI-用例规格说明.md` |
+| 类图：类=名词、属性=数据、关联标多重性 | 5 个包 23 个类，关联全部标 `1` / `0..*` / `1..*`；文档里逐条点名用例覆盖 | `models/class-diagram.puml` → `docs/images/类图.png` |
+| 状态图：每状态有进有出、含异常路径 | 2 张：动作草稿（失败/驳回/超时过期）、工作流运行（重规划/超时降级） | `models/state-*.puml` |
+| 顺序图：每张报出对应用例、数据库不主动发起 | 17 张，一用例一图，标题直接写 `UC-01`～`UC-17`；数据库只被调用 | `models/sequence-*.puml` |
+| 模型源文件入库、可再生成 | 21 个 `.puml`（17 个用例各一张顺序图）+ 再生成命令说明 | `models/`、`models/README.md` |
+| 追溯矩阵：需求 ID ↔ 用例编号 ↔ 模型元素 | 三列对照，覆盖 45 FR + 22 NFR + 22 条 UI/SIR/CIR/DR，附 26 条用户故事反查 | `docs/DevFlow-AI-需求追溯矩阵.md` |
+| 变更通道：改需求一律 Issue + PR | 三类 Issue 模板 + PR 模板 + 贡献指南 + 变更记录 | `CONTRIBUTING.md`、`.github/`、`CHANGELOG.md` |
+
+### 二、本次新增/修改的文件
+
+**新增**
+
+```text
+docs/DevFlow-AI-用例规格说明.md      # 17 个用例：参与者、主/备选流程、关联需求
+docs/DevFlow-AI-分析模型.md          # 三张图的分工、用例覆盖核对表、取舍说明
+docs/DevFlow-AI-需求追溯矩阵.md      # 需求 ID ↔ 用例编号 ↔ 模型元素（三列）
+docs/发布说明-v1.0.md                # v1.0 Release 描述（可直接粘贴到 GitHub Release）
+models/                             # 21 个 PlantUML 源文件 + README（再生成方法）
+models/README.md
+docs/images/                        # 21 张渲染图（由 models/*.puml 生成）
+CONTRIBUTING.md                     # 变更通道与评审检查清单
+CHANGELOG.md                        # 变更记录（v1.0 基线）
+.github/ISSUE_TEMPLATE/user_story.md      # 用户故事模板（四件套）
+.github/ISSUE_TEMPLATE/change_request.md  # 需求变更模板（先 Issue 再改文件）
+.github/ISSUE_TEMPLATE/bug_report.md      # 缺陷模板
+.github/ISSUE_TEMPLATE/config.yml
+.github/PULL_REQUEST_TEMPLATE.md    # PR 模板（含影响的需求编号与自查清单）
+```
+
+**修改**
+
+| 文件 | 改动 |
+| --- | --- |
+| `docs/DevFlow-AI-软件需求规格说明书SRS.md` | ① 文档信息表加"配套文档"；② 新增「版本记录」；③ 7.3 追溯矩阵由"需求→设计模块"升级为"需求→用例编号→模型元素"；④ 新增「附录 B 用例编号索引」 |
+| `README.md` | 新增「文档索引」「当前检查点状态」「v1.0 交付说明」；「参与贡献」改为指向变更通道 |
+
+### 三、怎么验证这些产物
+
+1. **用例与需求对得上**：打开 `docs/DevFlow-AI-需求追溯矩阵.md` 第 5 节，45/45 FR、22/22 NFR 都应有用例；
+2. **图能重画**：任取一个 `models/*.puml`，按 `models/README.md` 的命令重新生成，应与 `docs/images/` 一致；
+3. **异常路径没漏**：看 `docs/DevFlow-AI-分析模型.md` 第 2 节，状态图的失败/驳回/超时支路都在；
+4. **变更通道能用**：新建 Issue 时能看到"用户故事 / 需求变更 / 缺陷"三类模板。
+
+### 四、发布与收尾（已完成）
+
+| 事项 | 结果 |
+| --- | --- |
+| PR #29「用例规格 / 分析模型 / 追溯矩阵」 | 2026-12-04 由 `pyz2190` 合并进 `main` |
+| PR #30「顺序图补齐到 17 张 + 收录调研报告」 | 2026-12-04 合并进 `main`，`main` 现有 21 个 `.puml` 与 21 张渲染图 |
+| Release `v1.0` | 已发布：https://github.com/pyz2190/devflow-ai/releases/tag/v1.0 |
+| Issue #22～#27 负责人 | 已指派（27 条用户故事全部有 assignee） |
+
+
+
 ## 为什么需要 DevFlow AI
 
 一次“这个 PR 能不能合”的判断，通常需要同时检查需求背景、代码改动、Review 意见、CI 结果和团队规范。信息散落在多个系统中，不仅准备成本高，也容易遗漏关键证据。
@@ -179,7 +274,12 @@ devflow-ai/
 
 ## 参与贡献
 
-项目仍处于早期阶段。欢迎通过 Issue 讨论场景、架构、评测集和安全边界；正式开发流程与贡献规范将在 M0 阶段补充。
+变更通道已生效，规则见 [贡献指南](CONTRIBUTING.md)：
+
+- 需求新增/修改：先开「需求变更」Issue → 改文件 → 走 PR → 同步追溯矩阵与 `CHANGELOG.md`；
+- 用户故事：用「用户故事」模板，必须带 Given/When/Then 验收标准与调研证据；
+- 缺陷：用「缺陷」模板，附三级运行记录（会话 → 工作流 → 任务）；
+- 直接往 `main` 推需求改动不被接受，`main` 只接受 PR 合并。
 
 ## License
 
