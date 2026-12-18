@@ -1,0 +1,52 @@
+@startuml
+left to right direction
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 16
+skinparam dpi 144
+skinparam ArrowColor #476172
+skinparam linetype polyline
+skinparam actorBorderColor #234C63
+skinparam rectangleBorderColor #54738A
+skinparam rectangleBackgroundColor #F6F9FC
+skinparam usecaseBorderColor #39758E
+skinparam usecaseBackgroundColor #EAF5FA
+
+title 图 2　知识协作与发布检查
+
+actor "新人" as newcomer
+actor "开发者" as developer
+actor "技术负责人" as lead
+actor "值班工程师" as oncall
+actor "仓库成员" as member
+actor "授权审批人" as approver
+actor "团队成员" as teammate
+rectangle "GitHub" as github <<外部系统>> #FFFFFF
+rectangle "大模型服务" as llm <<外部系统>> #FFFFFF
+rectangle "Embedding / Rerank 服务" as retrieval <<外部系统>> #FFFFFF
+
+rectangle "DevFlow AI" {
+  usecase "UC-07\n查询仓库知识与研发信息" as UC07
+  usecase "UC-08\n执行发布就绪检查" as UC08
+  usecase "UC-12\n管理跨会话经验" as UC12
+  usecase "UC-15\n生成并沉淀研发周报" as UC15
+}
+
+newcomer -- UC07
+developer -- UC07
+lead -- UC08
+oncall -- UC08
+member -- UC12
+approver -- UC12
+lead -- UC15
+teammate -- UC15
+UC08 -- github
+UC07 -- llm
+UC08 -- llm
+UC15 -- llm
+UC07 -- retrieval
+UC12 -- retrieval
+UC15 -- retrieval
+
+@enduml

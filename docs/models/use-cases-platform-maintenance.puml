@@ -1,0 +1,38 @@
+@startuml
+left to right direction
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 16
+skinparam dpi 144
+skinparam ArrowColor #476172
+skinparam linetype polyline
+skinparam actorBorderColor #234C63
+skinparam rectangleBorderColor #54738A
+skinparam rectangleBackgroundColor #F6F9FC
+skinparam usecaseBorderColor #39758E
+skinparam usecaseBackgroundColor #EAF5FA
+
+title 图 4　平台扩展、评测与维护
+
+actor "平台维护人员" as maintainer
+actor "测试人员" as tester
+rectangle "MCP Server" as mcp <<外部系统>> #FFFFFF
+rectangle "大模型服务" as llm <<外部系统>> #FFFFFF
+
+rectangle "DevFlow AI" {
+  usecase "UC-13\n接入外部工具" as UC13
+  usecase "UC-14\n配置和执行可复用流程" as UC14
+  usecase "UC-16\n执行平台回归评测" as UC16
+  usecase "UC-17\n部署和维护 DevFlow AI" as UC17
+}
+
+maintainer -- UC13
+maintainer -- UC14
+maintainer -- UC16
+tester -- UC16
+maintainer -- UC17
+UC13 -- mcp
+UC16 -- llm
+
+@enduml
